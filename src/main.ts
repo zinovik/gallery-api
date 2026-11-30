@@ -7,7 +7,14 @@ import { ConfigService } from '@nestjs/config';
 import { Configuration } from './app/configuration';
 
 async function bootstrap() {
-    const app = await NestFactory.create(AppModule);
+    const app = await NestFactory.create(
+        AppModule,
+        process.env['DEVELOPMENT']
+            ? undefined
+            : {
+                  logger: ['error', 'warn'],
+              }
+    );
     const configService = app.get(ConfigService<Configuration, true>);
     app.enableCors({
         origin: configService.getOrThrow('origin', { infer: true }),

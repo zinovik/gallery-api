@@ -33,7 +33,7 @@ export class UsersService {
         const user = users.find((user) => user.email === email);
 
         if (!user) {
-            console.log(`A new user: ${email}`);
+            console.warn(`A new user: ${email}`);
         }
 
         return (

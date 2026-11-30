@@ -110,7 +110,7 @@ export class MongoDbService {
                             ? [{ 'resolved.path': { $regex: `^${path}(/|$)` } }]
                             : []),
                         ...this.getDateRangesQueryPart(dateRanges),
-                        ...(tags ? [{ tags: { $in: tags } }] : []),
+                        ...(tags ? [{ tags: { $all: tags } }] : []),
                         ...this.getAccessesQueryPart(userAccesses),
                     ],
                 },

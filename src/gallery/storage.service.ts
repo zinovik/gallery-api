@@ -656,7 +656,7 @@ export class StorageService {
 
     private cleanFiles(
         files: FileModel[],
-        albumsWithDefaultAccesses: Map<string, AlbumModel>
+        _albumsWithDefaultAccesses: Map<string, AlbumModel>
     ): {
         filename: string;
         set?: Partial<FileModel>;
@@ -724,10 +724,12 @@ export class StorageService {
                     .replace(/\b\w/g, (c) => c.toUpperCase())
             ) {
                 unset.title = '';
+                album.title = undefined;
             }
 
             if (!album.text) {
                 unset.text = '';
+                album.text = undefined;
             }
 
             return {
