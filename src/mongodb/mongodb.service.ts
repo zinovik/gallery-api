@@ -31,6 +31,20 @@ export class MongoDbService {
             .exec();
     }
 
+    private normalizeDateBoundary(value: string, isEnd: boolean): string {
+        const [date = '', time = ''] = value.split('_');
+
+        const normalizedDate = isEnd
+            ? date.padEnd(8, '9')
+            : date.padEnd(8, '0');
+
+        const normalizedTime = isEnd
+            ? time.padEnd(6, '9')
+            : time.padEnd(6, '0');
+
+        return `${normalizedDate}_${normalizedTime}`;
+    }
+
     private getDateRangesQueryPart(dateRanges?: string[][]) {
         if (!dateRanges) {
             return [];
@@ -40,8 +54,12 @@ export class MongoDbService {
             {
                 $or: dateRanges.map(([from, to]) => ({
                     filename: {
-                        ...(from ? { $gte: from } : {}),
-                        ...(to ? { $lte: to } : {}),
+                        ...(from
+                            ? { $gte: this.normalizeDateBoundary(from, false) }
+                            : {}),
+                        ...(to
+                            ? { $lte: this.normalizeDateBoundary(to, true) }
+                            : {}),
                     },
                 })),
             },
