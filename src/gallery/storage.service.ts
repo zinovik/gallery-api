@@ -188,7 +188,7 @@ export class StorageService {
             `🔴 GOOGLE CLOUD STORAGE: getSignedUrlsMap.getSignedUrl (${filenamesWithoutSignedUrls.length})`
         );
         const now = Date.now();
-        const batchSize = 10;
+        const batchSize = 100;
         for (let i = 0; i < filenamesWithoutSignedUrls.length; i += batchSize) {
             const batch = filenamesWithoutSignedUrls.slice(i, i + batchSize);
 

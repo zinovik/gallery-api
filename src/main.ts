@@ -24,8 +24,8 @@ async function bootstrap() {
     app.use(compression());
 
     const config = new DocumentBuilder()
-        .setTitle('Billing management API')
-        .setDescription('Billing management API')
+        .setTitle('Gallery API')
+        .setDescription('Gallery API')
         .setVersion('1.0')
         .build();
     const document = SwaggerModule.createDocument(app, config);
